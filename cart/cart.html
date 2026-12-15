@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>الشيخ | سلة التسوق</title>
+    <link rel="stylesheet" href="cart.css">
+</head>
+<body>
+    <header class="cart-header">
+        <a href="../shoping/index.html" aria-label="العودة للمتجر">
+            <img src="../shoping/Logo.jpg" alt="شعار الشيخ">
+            <h1>الشيخ</h1>
+        </a>
+        <nav class="cart-language language-switch" aria-label="اختيار اللغة">
+            <a href="cart-en.html" lang="en" dir="ltr">English</a>
+        </nav>
+        <nav>
+            <a href="../shoping/index.html">المتجر</a>
+            <a href="cart.html" aria-current="page">سلة التسوق <span class="nav-count" data-cart-count>0</span></a>
+            <a href="../orders/orders.html" data-orders-link hidden>الطلبات</a>
+            <a href="../id/id.html" data-account-link>حسابي</a>
+            <span class="account-name" data-account-name hidden></span>
+            <button type="button" data-account-logout hidden aria-label="تسجيل الخروج" title="تسجيل الخروج">&#128682;</button>
+        </nav>
+    </header>
+
+    <main class="cart-page">
+        <h2>سلة التسوق</h2>
+        <p id="cart-status" class="cart-status" role="status" aria-live="polite" hidden></p>
+        <div class="cart-layout">
+            <section id="cart-items" class="cart-items" aria-label="منتجات السلة"></section>
+            <aside class="cart-summary" aria-label="ملخص الطلب">
+                <h3>ملخص الطلب</h3>
+                <p><span>عدد المنتجات</span><strong id="cart-total-count">0</strong></p>
+                <p><span>الإجمالي</span><strong><span id="cart-total-price">0</span> ج.م</strong></p>
+                <label for="checkout-phone">رقم الهاتف <span aria-hidden="true">*</span></label>
+                <input id="checkout-phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="مثال: 01012345678" required>
+                <label for="checkout-location">رابط موقعك من خرائط Google <span aria-hidden="true">*</span></label>
+                <input id="checkout-location" type="url" inputmode="url" autocomplete="street-address" placeholder="https://maps.google.com/..." required>
+                <a class="open-maps-button" href="https://www.google.com/maps" target="_blank" rel="noopener noreferrer">افتح خرائط Google وحدد موقعي</a>
+                <button type="button" id="checkout-cart" class="checkout-button">إتمام الطلب عبر واتساب</button>
+                <button type="button" id="clear-cart" class="clear-cart-button">تفريغ السلة</button>
+            </aside>
+        </div>
+    </main>
+    <script src="cart.js" defer></script>
+</body>
+</html>

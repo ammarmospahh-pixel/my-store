@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Al Sheikh | Store</title>
+    <link rel="stylesheet" href="steyl.css">
+</head>
+<body>
+    <header>
+        <a href="index-en.html">
+            <img src="Logo.jpg" alt="Company logo">
+            <h1>Al Sheikh</h1>
+        </a>
+
+        <form action="#" method="get" role="search">
+            <label for="search">Search for a product:</label>
+            <input id="search" name="q" type="search" placeholder="Search for a product...">
+        </form>
+
+        <nav class="language-switch" aria-label="Language selection">
+            <a href="index.html" lang="ar" dir="rtl">العربية</a>
+        </nav>
+     <nav >
+            <a href="../id/id-en.html" data-account-link>My Account</a>
+         <span class="account-name" data-account-name hidden></span>
+         <button type="button" data-account-logout hidden aria-label="Sign out" title="Sign out">&#128682;</button>
+            <a href="../cart/cart-en.html">Shopping Cart <span class="nav-count" data-cart-count>0</span></a>
+            <a href="../orders/orders-en.html" data-orders-link hidden>Orders</a>
+        </nav>
+    </header>
+    <section class="category-bar" aria-label="Product categories and filters">
+        <div class="category-bar-heading">
+            <span>Categories</span>
+            <a href="#" class="favorites-filter" data-favorites-filter aria-pressed="false">Favorites <span class="nav-count" data-favorites-count>0</span></a>
+        </div>
+        <div class="product-filters" aria-label="Filter and sort products">
+            <div class="filter-field">
+                <label for="category-filter">Category</label>
+                <select id="category-filter">
+                    <option value="">All categories</option>
+                </select>
+            </div>
+            <div class="filter-field">
+                <label for="min-price">Minimum price</label>
+                <input id="min-price" type="number" min="0" placeholder="From">
+            </div>
+            <div class="filter-field">
+                <label for="max-price">Maximum price</label>
+                <input id="max-price" type="number" min="0" placeholder="To">
+            </div>
+            <div class="filter-field">
+                <label for="sort-products">Sort by</label>
+                <select id="sort-products">
+                    <option value="default">Default order</option>
+                    <option value="price-asc">Price: low to high</option>
+                    <option value="price-desc">Price: high to low</option>
+                    <option value="newest">Newest</option>
+                </select>
+            </div>
+            <button type="button" id="reset-filters" class="reset-filters">Clear filters</button>
+            <p id="results-count" class="results-count" aria-live="polite"></p>
+        </div>
+    </section>
+
+    <section class="products-section" aria-label="Products">
+        <p id="products-status" class="products-status" role="status" aria-live="polite" hidden></p>
+        <p id="action-status" class="action-status" role="status" aria-live="polite" hidden></p>
+        <div id="products-row" class="products-row">
+            <template id="product-card-template">
+                <article class="product-card" data-product-card>
+                    <div class="product-image">
+                        <img data-product-image src="" alt="" loading="lazy">
+                        <span class="product-image-placeholder">Product image</span>
+                        <span class="product-badge product-sale-badge" data-sale-badge hidden></span>
+                        <span class="product-badge product-stock-badge" data-stock-badge hidden></span>
+                        <button type="button" class="favorite-button" data-add-to-favorites aria-label="Add to favorites">♡</button>
+                    </div>
+                    <h2 class="product-name" data-product-name>Product name</h2>
+                    <p class="product-category">Category: <span data-product-category>Category name</span></p>
+                    <p class="product-price">Price: <strong><span data-product-price>--</span> <span data-currency>EGP</span></strong><del data-original-price hidden></del></p>
+                    <p class="product-specifications">Specifications: <span data-product-specifications>Added later</span></p>
+                    <button type="button" class="product-add-to-cart" data-add-to-cart>Add to cart</button>
+                </article>
+            </template>
+        </div>
+        <p id="no-results" class="no-results" hidden>No products match your search or filters.</p>
+    </section>
+    <button type="button" class="back-to-top" data-back-to-top aria-label="Back to top" title="Back to top">↑</button>
+    <script src="index.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Al Sheikh | Orders and Invoices</title>
+    <link rel="stylesheet" href="orders.css">
+</head>
+<body>
+    <header class="orders-header">
+        <a href="../shoping/index-en.html" class="store-brand">
+            <img src="../shoping/Logo.jpg" alt="Al Sheikh store logo">
+            <h1>Al Sheikh</h1>
+        </a>
+        <nav class="language-switch" aria-label="Language selection">
+            <a href="orders.html" lang="ar" dir="rtl">العربية</a>
+        </nav>
+        <nav class="header-actions" aria-label="Store links">
+            <a href="../shoping/index-en.html">Store</a>
+            <a href="../cart/cart-en.html">Cart</a>
+        </nav>
+        <button type="button" class="orders-logout" data-orders-logout aria-label="Sign out" title="Sign out">&#128682;</button>
+        <div class="header-account" hidden data-header-account>
+            <strong data-header-name></strong>
+            <span data-header-id></span>
+        </div>
+    </header>
+
+    <main class="orders-page">
+        <section class="account-invoice-bar" aria-label="Customer account details">
+            <div class="account-field"><span>Customer name</span><strong data-invoice-name>Not logged in</strong></div>
+            <div class="account-field"><span>Account ID</span><strong data-invoice-id>—</strong></div>
+            <div class="account-field"><span>Previous balance</span><strong id="previous-balance">0 EGP</strong></div>
+            <div class="account-field"><span>Discount</span><strong id="account-discount">0 EGP</strong></div>
+        </section>
+
+        <nav class="orders-bottom-actions" aria-label="Customer services">
+            <button type="button" id="show-invoices-button" aria-expanded="false">Previous orders and invoices</button>
+            <button type="button" id="complaints-button" aria-expanded="false">Complaint or suggestion</button>
+            <button type="button" id="tracking-button" aria-expanded="false">Track order</button>
+        </nav>
+
+        <section id="invoices-panel" class="invoices-panel" hidden>
+        <section class="orders-toolbar" aria-label="Invoice tools">
+            <div><h2>Orders and Previous Invoices</h2><p id="orders-status" role="status" aria-live="polite"></p></div>
+            <div class="toolbar-actions">
+                <label for="orders-search">Search</label>
+                <input id="orders-search" type="search" placeholder="Invoice ID, customer name or phone">
+                <select id="orders-status-filter" aria-label="Invoice status">
+                    <option value="">All statuses</option>
+                    <option value="sent">Order sent</option>
+                    <option value="accepted">Order accepted</option>
+                    <option value="processing">Processing</option>
+                    <option value="out_for_delivery">Out for delivery</option>
+                    <option value="delivered">Delivered</option>
+                    <option value="cancelled">Cancelled</option>
+                </select>
+                <button type="button" id="print-visible-orders">Print displayed invoices</button>
+            </div>
+        </section>
+
+        <section id="orders-list" class="orders-list" aria-label="Invoice list"></section>
+        </section>
+        <section id="tracking-panel" class="tracking-panel" hidden aria-label="Order tracking">
+            <h2>Order tracking</h2>
+            <div id="tracking-content"></div>
+        </section>
+        <section id="complaints-panel" class="complaints-panel" hidden aria-label="Complaint or suggestion">
+            <h2>Complaint or suggestion</h2>
+            <form id="complaints-form">
+                <label for="complaint-name">Name</label>
+                <input id="complaint-name" name="name" type="text" autocomplete="name" required>
+                <label for="complaint-phone">Phone number</label>
+                <input id="complaint-phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" required>
+                <label for="complaint-type">Message type</label>
+                <select id="complaint-type" name="type" required>
+                    <option value="Complaint">Complaint</option>
+                    <option value="Suggestion">Suggestion</option>
+                </select>
+                <label for="complaint-message">Message</label>
+                <textarea id="complaint-message" name="message" rows="5" maxlength="1000" placeholder="Write your complaint or suggestion here..." required></textarea>
+                <button type="submit">Send message on WhatsApp</button>
+            </form>
+        </section>
+    </main>
+    <script src="orders.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>الشيخ | المتجر</title>
+    <link rel="stylesheet" href="steyl.css">
+</head>
+<body>
+    <header>
+        <a href="index.html">
+            <img src="Logo.jpg" alt="Logo">
+            <h1>الشيخ</h1>
+        </a>
+
+        <form action="#" method="get" role="search">
+            <label for="search">ابحث عن منتج:</label>
+            <input id="search" name="q" type="search" placeholder="ابحث عن منتج...">
+        </form>
+
+        <nav class="language-switch" aria-label="اختيار اللغة">
+            <a href="index-en.html" lang="en" dir="ltr">English</a>
+        </nav>
+
+      
+
+        <nav >
+            <a href="../id/id.html" data-account-link>حسابي</a>
+            <span class="account-name" data-account-name hidden></span>
+            <button type="button" data-account-logout hidden aria-label="تسجيل الخروج" title="تسجيل الخروج">&#128682;</button>
+            <a href="../cart/cart.html">سلة التسوق <span class="nav-count" data-cart-count>0</span></a>
+            <a href="../orders/orders.html" data-orders-link hidden>الطلبات</a>
+        </nav>
+    </header>
+    <section class="category-bar" aria-label="تصنيفات وتصفية الأصناف">
+        <div class="category-bar-heading">
+            <span>التصنيف</span>
+            <a href="#" class="favorites-filter" data-favorites-filter aria-pressed="false">المفضله <span class="nav-count" data-favorites-count>0</span></a>
+        </div>
+        <div class="product-filters" aria-label="تصفية وترتيب الأصناف">
+            <div class="filter-field">
+                <label for="category-filter">التصنيف</label>
+                <select id="category-filter">
+                    <option value="">كل التصنيفات</option>
+                </select>
+            </div>
+            <div class="filter-field">
+                <label for="min-price">أقل سعر</label>
+                <input id="min-price" type="number" min="0" placeholder="من">
+            </div>
+            <div class="filter-field">
+                <label for="max-price">أعلى سعر</label>
+                <input id="max-price" type="number" min="0" placeholder="إلى">
+            </div>
+            <div class="filter-field">
+                <label for="sort-products">ترتيب حسب</label>
+                <select id="sort-products">
+                    <option value="default">الترتيب الافتراضي</option>
+                    <option value="price-asc">السعر: الأقل أولًا</option>
+                    <option value="price-desc">السعر: الأعلى أولًا</option>
+                    <option value="newest">الأحدث</option>
+                </select>
+            </div>
+            <button type="button" id="reset-filters" class="reset-filters">مسح الفلاتر</button>
+            <p id="results-count" class="results-count" aria-live="polite"></p>
+        </div>
+    </section>
+
+    <section class="products-section" aria-label="الأصناف">
+        <p id="products-status" class="products-status" role="status" aria-live="polite" hidden></p>
+        <p id="action-status" class="action-status" role="status" aria-live="polite" hidden></p>
+        <div id="products-row" class="products-row">
+            <template id="product-card-template">
+                <article class="product-card" data-product-card>
+                    <div class="product-image">
+                        <img data-product-image src="" alt="" loading="lazy">
+                        <span class="product-image-placeholder">صورة المنتج</span>
+                        <span class="product-badge product-sale-badge" data-sale-badge hidden></span>
+                        <span class="product-badge product-stock-badge" data-stock-badge hidden></span>
+                        <button type="button" class="favorite-button" data-add-to-favorites aria-label="أضف إلى المفضلة">♡</button>
+                    </div>
+                    <h2 class="product-name" data-product-name>اسم الصنف</h2>
+                    <p class="product-category">التصنيف: <span data-product-category>اسم التصنيف</span></p>
+                    <p class="product-price">السعر: <strong><span data-product-price>--</span> <span data-currency>ج.م</span></strong><del data-original-price hidden></del></p>
+                    <p class="product-specifications">المواصفات: <span data-product-specifications>لا توجد تفاصيل متاحة.</span></p>
+                    <button type="button" class="product-add-to-cart" data-add-to-cart>إضافة للعربة</button>
+                </article>
+            </template>
+        </div>
+        <p id="no-results" class="no-results" hidden>لا توجد منتجات مطابقة للبحث أو الفلاتر.</p>
+    </section>
+    <button type="button" class="back-to-top" data-back-to-top aria-label="العودة إلى أعلى الصفحة" title="العودة إلى أعلى الصفحة">↑</button>
+    <script src="index.js" defer></script>
+</body>
+</html>

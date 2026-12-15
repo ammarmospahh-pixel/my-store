@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Al Sheikh | Shopping Cart</title>
+    <link rel="stylesheet" href="cart.css">
+</head>
+<body>
+    <header class="cart-header">
+        <a href="../shoping/index-en.html" aria-label="Back to store">
+            <img src="../shoping/Logo.jpg" alt="Al Sheikh logo">
+            <h1>Al Sheikh</h1>
+        </a>
+        <nav class="cart-language language-switch" aria-label="Language selection">
+            <a href="cart.html" lang="ar" dir="rtl">العربية</a>
+        </nav>
+        <nav>
+            <a href="../shoping/index-en.html">Store</a>
+            <a href="cart-en.html" aria-current="page">Shopping Cart <span class="nav-count" data-cart-count>0</span></a>
+            <a href="../orders/orders-en.html" data-orders-link hidden>Orders</a>
+            <a href="../id/id-en.html" data-account-link>My Account</a>
+            <span class="account-name" data-account-name hidden></span>
+            <button type="button" data-account-logout hidden aria-label="Sign out" title="Sign out">&#128682;</button>
+        </nav>
+    </header>
+
+    <main class="cart-page">
+        <h2>Shopping Cart</h2>
+        <p id="cart-status" class="cart-status" role="status" aria-live="polite" hidden></p>
+        <div class="cart-layout">
+            <section id="cart-items" class="cart-items" aria-label="Cart products"></section>
+            <aside class="cart-summary" aria-label="Order summary">
+                <h3>Order summary</h3>
+                <p><span>Product count</span><strong id="cart-total-count">0</strong></p>
+                <p><span>Total</span><strong><span id="cart-total-price">0</span> EGP</strong></p>
+                <label for="checkout-phone">Phone number <span aria-hidden="true">*</span></label>
+                <input id="checkout-phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="Example: 01012345678" required>
+                <label for="checkout-location">Google Maps location link <span aria-hidden="true">*</span></label>
+                <input id="checkout-location" type="url" inputmode="url" autocomplete="street-address" placeholder="https://maps.google.com/..." required>
+                <a class="open-maps-button" href="https://www.google.com/maps" target="_blank" rel="noopener noreferrer">Open Google Maps and select my location</a>
+                <button type="button" id="checkout-cart" class="checkout-button">Complete order on WhatsApp</button>
+                <button type="button" id="clear-cart" class="clear-cart-button">Clear cart</button>
+            </aside>
+        </div>
+    </main>
+    <script src="cart.js" defer></script>
+</body>
+</html>

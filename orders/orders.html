@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>الشيخ | الطلبات والفواتير</title>
+    <link rel="stylesheet" href="orders.css">
+</head>
+<body>
+    <header class="orders-header">
+        <a href="../shoping/index.html" class="store-brand">
+            <img src="../shoping/Logo.jpg" alt="شعار متجر الشيخ">
+            <h1>الشيخ</h1>
+        </a>
+        <nav class="language-switch" aria-label="اختيار اللغة">
+            <a href="orders-en.html" lang="en" dir="ltr">English</a>
+        </nav>
+        <nav class="header-actions" aria-label="روابط المتجر">
+            <a href="../shoping/index.html">المتجر</a>
+            <a href="../cart/cart.html">السلة</a>
+        </nav>
+        <button type="button" class="orders-logout" data-orders-logout aria-label="تسجيل الخروج" title="تسجيل الخروج">&#128682;</button>
+        <div class="header-account" hidden data-header-account>
+            <strong data-header-name></strong>
+            <span data-header-id></span>
+        </div>
+    </header>
+
+    <main class="orders-page">
+        <section class="account-invoice-bar" aria-label="بيانات حساب العميل">
+            <div class="account-field"><span>اسم العميل</span><strong data-invoice-name>غير مسجل</strong></div>
+            <div class="account-field"><span>كود الحساب</span><strong data-invoice-id>—</strong></div>
+            <div class="account-field"><span>الرصيد السابق</span><strong id="previous-balance">0 ج.م</strong></div>
+            <div class="account-field"><span>الخصم</span><strong id="account-discount">0 ج.م</strong></div>
+        </section>
+
+        <nav class="orders-bottom-actions" aria-label="خدمات العميل">
+            <button type="button" id="show-invoices-button" aria-expanded="false">الطلبات والفواتير السابقة</button>
+            <button type="button" id="complaints-button" aria-expanded="false">شكوى أو اقتراح</button>
+            <button type="button" id="tracking-button" aria-expanded="false">متابعة الطلب</button>
+        </nav>
+
+        <section id="invoices-panel" class="invoices-panel" hidden>
+        <section class="orders-toolbar" aria-label="أدوات الفواتير">
+            <div><h2>الطلبات والفواتير السابقة</h2><p id="orders-status" role="status" aria-live="polite"></p></div>
+            <div class="toolbar-actions">
+                <label for="orders-search">بحث</label>
+                <input id="orders-search" type="search" placeholder="كود الفاتورة أو اسم العميل أو رقم الهاتف">
+                <select id="orders-status-filter" aria-label="حالة الفاتورة">
+                    <option value="">كل الحالات</option>
+                    <option value="sent">تم إرسال الطلب</option>
+                    <option value="accepted">تم قبول الطلب</option>
+                    <option value="processing">جاري المعالجة</option>
+                    <option value="out_for_delivery">خرج للتوصيل</option>
+                    <option value="delivered">تم التسليم</option>
+                    <option value="cancelled">ملغي</option>
+                </select>
+                <button type="button" id="print-visible-orders">طباعة الفواتير المعروضة</button>
+            </div>
+        </section>
+
+        <section id="orders-list" class="orders-list" aria-label="قائمة الفواتير"></section>
+        </section>
+        <section id="tracking-panel" class="tracking-panel" hidden aria-label="متابعة الطلب">
+            <h2>متابعة الطلب</h2>
+            <div id="tracking-content"></div>
+        </section>
+        <section id="complaints-panel" class="complaints-panel" hidden aria-label="شكوى أو اقتراح">
+            <h2>شكوى أو اقتراح</h2>
+            <form id="complaints-form">
+                <label for="complaint-name">الاسم</label>
+                <input id="complaint-name" name="name" type="text" autocomplete="name" required>
+                <label for="complaint-phone">رقم التليفون</label>
+                <input id="complaint-phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" required>
+                <label for="complaint-type">نوع الرسالة</label>
+                <select id="complaint-type" name="type" required>
+                    <option value="شكوى">شكوى</option>
+                    <option value="اقتراح">اقتراح</option>
+                </select>
+                <label for="complaint-message">الرسالة</label>
+                <textarea id="complaint-message" name="message" rows="5" maxlength="1000" placeholder="اكتب شكواك أو اقتراحك هنا..." required></textarea>
+                <button type="submit">إرسال الرسالة عبر واتساب</button>
+            </form>
+        </section>
+    </main>
+    <script src="orders.js" defer></script>
+</body>
+</html>

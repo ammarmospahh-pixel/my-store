@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; connect-src 'self' https://script.google.com https://*.googleusercontent.com https://wa.me; img-src 'self' data:; style-src 'self'; script-src 'self'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'">
+    <title>Sign in</title>
+    <link rel="stylesheet" href="id.css">
+</head>
+<body>
+    <header class="login-header">
+        <h1>Sign in</h1>
+        <nav class="language-switch" aria-label="Language selection">
+            <a href="id.html" lang="ar" dir="rtl" data-language="ar">العربية</a>
+        </nav>
+    </header>
+
+    <main class="login-card">
+        <p>Enter your account details.</p>
+        <p class="contact-link">
+            Review accounts through WhatsApp:
+            <a href="https://wa.me/201012750891" target="_blank" rel="noopener noreferrer" dir="ltr">01012750891</a>
+        </p>
+
+        <details class="account-section login-section" name="account-view" open>
+            <summary>Already have an account? Sign in</summary>
+            <form id="login-form" action="#" method="post">
+                <p>
+                    <label for="account-id">Account ID:</label>
+                    <input type="text" id="account-id" name="id" autocomplete="username" required>
+                </p>
+
+                <p>
+                    <label for="password">Password:</label>
+                    <span class="password-field">
+                        <input type="password" id="password" name="password" autocomplete="current-password" required>
+                        <button class="password-toggle" type="button" aria-controls="password" aria-pressed="false">Show</button>
+                    </span>
+                </p>
+
+                <button type="submit">Sign in</button>
+                <p id="login-status" class="form-status" role="status" aria-live="polite" hidden></p>
+            </form>
+        </details>
+
+        <details class="account-section register-section" name="account-view">
+            <summary>New customer? Create account</summary>
+            <form id="register-form" action="#" method="post">
+                <p>
+                    <label for="full-name">Name:</label>
+                    <input type="text" id="full-name" name="name" autocomplete="name" required>
+                </p>
+
+                <p>
+                    <label for="phone">Phone number:</label>
+                    <input type="tel" id="phone" name="phone" autocomplete="tel" inputmode="tel" required>
+                </p>
+
+                <p>
+                    <label for="location">Location:</label>
+                    <input type="text" id="location" name="location" autocomplete="street-address" required>
+                </p>
+
+                <p class="registration-note">A WhatsApp message with your details will open. Review it and press Send to complete your review request.</p>
+                <button type="submit">Create account</button>
+            </form>
+        </details>
+
+        <p><a href="../shoping/index-en.html">Back to store</a></p>
+    </main>
+    <script src="id.js" defer></script>
+</body>
+</html>
