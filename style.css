@@ -1,0 +1,62 @@
+/* إعدادات أساسية للصفحة */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Cairo', sans-serif;
+}
+
+body {
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    /* خلفية متدرجة الألوان */
+    background: linear-gradient(135deg, #f7e4a2 0%, #6d5d23 100%);
+    color: #333;
+}
+
+/* صندوق الرسالة الترحيبية */
+.welcome-container {
+    background-color: #ffffff;
+    padding: 50px 40px;
+    border-radius: 15px;
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
+    text-align: center;
+    max-width: 500px;
+    width: 90%;
+}
+
+.welcome-container h1 {
+    font-size: 2rem;
+    margin-bottom: 15px;
+    color: #2d3748;
+}
+
+.welcome-container p {
+    font-size: 1.1rem;
+    color: #718096;
+    margin-bottom: 30px;
+    line-height: 1.6;
+}
+
+/* تنسيق زر الدخول للمتجر */
+.enter-btn {
+    display: inline-block;
+    background-color: #f7e4a2;
+    color: #ffffff;
+    text-decoration: none;
+    padding: 12px 35px;
+    font-size: 1.1rem;
+    font-weight: bold;
+    border-radius: 30px;
+    transition: all 0.3s ease;
+    box-shadow: 0 4px 15px rgba(102, 126, 234, 0.4);
+}
+
+/* تأثير عند تمرير الفأرة على الزر */
+.enter-btn:hover {
+    background-color: #5a67d8;
+    transform: translateY(-3px);
+    box-shadow: 0 6px 20px rgba(102, 126, 234, 0.6);
+}
